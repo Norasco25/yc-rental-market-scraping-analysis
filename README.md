@@ -1,37 +1,46 @@
 # NYC Rental Market: Web Scraping + Original Dataset Analysis
 
-**Question:** In New York City, after controlling for bedrooms and bathrooms,
-how much do rents differ across boroughs and neighbourhoods — and which
-listings look underpriced relative to the model?
+**Question:** In a one-day Craigslist snapshot, after controlling for
+bedrooms and bathrooms, how much do asking rents differ across boroughs and
+neighbourhoods — and which listings look underpriced relative to the model?
 
-I scraped this dataset myself from public Craigslist apartment search pages
-(one page per borough, 2026-12-22), cleaned it, and estimated hedonic
-log-rent regressions. No ready-made Kaggle dataset: the point of the project
-is the end-to-end pipeline — acquisition, cleaning decisions, modelling, and
-honest limitations.
+I scraped this dataset from public Craigslist apartment search pages (one
+page per borough, 2026-12-22), cleaned it, and estimated hedonic log-rent
+regressions. The point of the project is the end-to-end pipeline —
+acquisition, cleaning decisions, modelling, and honest limitations. One
+search page per borough is a snapshot of visible listings, not a census of
+NYC rentals.
 
 ## Headline findings (clean n = 1,002; median asking rent $3,298/month)
 
-- **Location dominates size.** Each extra bedroom adds ≈ **+20%** to rent and
-  each extra bathroom ≈ **+16–20%**, holding place fixed. By comparison, the
-  same-sized home costs **+82% in Manhattan** and **+40% in Brooklyn**
-  relative to Queens (borough model, R² = 0.636); Staten Island is −9% and
-  the Bronx +4% (not statistically significant).
-- **Neighbourhood spread is roughly 3×.** In the neighbourhood model
-  (R² = 0.685), West Village (+142%), SoHo (+103%) and Chelsea (+93%) sit at
-  the top versus pooled smaller neighbourhoods, while Flushing (−19%),
-  Sunnyside (−19%) and Elmhurst (−18%) sit at the bottom. An identical home
-  in the West Village rents for about **three times** its Flushing
-  counterpart (exp(0.882 − (−0.215)) ≈ 3.0).
-- **Raw medians tell the same story:** Manhattan $4,600, Brooklyn $3,500,
-  Bronx $2,974, Queens $2,550, Staten Island $2,500. By size: studio $2,349,
+- **Place differences are larger than the bedroom coefficient.** Each extra
+  bedroom is associated with ≈ **+20%** asking rent and each extra bathroom
+  with ≈ **+16–20%**, holding the other observed variables fixed. By
+  comparison, the model-implied asking rent for the same observed size is
+  **+82% in Manhattan** and **+40% in Brooklyn** relative to Queens
+  (borough model, in-sample R² = 0.636); Staten Island is −9% and the Bronx
+  +4% (HC1 robust t ≈ 2.2 for the Bronx). These are descriptive
+  associations in this snapshot, not causal effects of location.
+- **Neighbourhood coefficients span roughly 3×.** In the neighbourhood
+  model (in-sample R² = 0.685), West Village (+142%, n = 10), SoHo (+103%,
+  n = 8) and Chelsea (+93%, n = 15) sit at the top versus pooled smaller
+  neighbourhoods, while Flushing (−19%), Sunnyside (−19%) and Elmhurst
+  (−18%) sit at the bottom. Holding bedrooms and bathrooms fixed, the
+  model-implied West Village asking rent is about **three times** the
+  Flushing value (exp(0.882 − (−0.215)) ≈ 3.0); unobserved size, condition,
+  and amenities could account for part of that gap.
+- **Raw asking-rent medians in the cleaned snapshot:** Manhattan $4,600
+  (n = 272), Brooklyn $3,500 (n = 289),
+  Bronx $2,974 (n = 164), Queens $2,550 (n = 217), Staten Island $2,500
+  (n = 60). By size: studio $2,349,
   1BR $2,785, 2BR $3,275, 3BR $3,600, 4BR $4,395.
 - **"Underpriced" listings need suspicion, not excitement.** 143 listings
   (14%) price >20% below model prediction and 39 price >30% below. The
-  extremes (e.g. a $1,700 1BR on the Upper West Side predicted at $4,010, or
-  a $3,999 4BR/4BA in Crown Heights predicted at $8,331) most plausibly
+  extremes (e.g. a $1,700 1BR on the Upper West Side with a model-implied
+  value of $4,010, or a $3,999 4BR/4BA in Crown Heights at $8,331) could
   reflect unobserved condition, rent-stabilised/income-restricted units,
-  room-shares that slipped the title filters, or bait/scam posts.
+  room-shares that slipped the title filters, data errors, or bait/scam
+  posts. The model does not identify which.
   `data/clean/underpriced_listings.csv` is a screening list for manual
   verification, not a bargain guarantee.
 
@@ -63,13 +72,15 @@ honest limitations.
   `numpy` (OLS implemented directly — no statsmodels/sklearn needed) and
   `matplotlib` for analysis. Figures are SVG.
 
-## Scraping ethics and compliance
+## Scraping ethics and robots.txt
 
 - **robots.txt checked first** (2026-12-22, and programmatically on every
-  run). It disallows `/reply`, `/fb/`, `/suggest`, `/flag`, `/mf`,
-  `/mailflag`, `/eaf` and `/sitemap/`; public search pages are not
-  disallowed. The scraper only requests search pages and aborts if
-  robots.txt ever disallows them.
+  run). The paths observed as disallowed included `/reply`, `/fb/`,
+  `/suggest`, `/flag`, `/mf`, `/mailflag`, `/eaf` and `/sitemap/`; the
+  search paths used were not disallowed for this user-agent. The scraper
+  only requests search pages and aborts if robots.txt disallows them.
+  A robots.txt check is not legal permission and does not replace checking
+  Craigslist's current terms before any reuse or re-scrape.
 - **Rate limiting:** 5 search-page requests total (one per borough), with a
   random **3–6 second pause** between requests and an identifiable
   User-Agent. The scraper stops immediately on HTTP 403/429; no proxies, no
@@ -77,17 +88,18 @@ honest limitations.
 - **Public data only:** listing titles, asking prices, neighbourhood labels
   and URLs. No contact details, no reply pages, no personal data.
   Coordinates are rounded to ~100 m.
-- **This data is for academic analysis purposes only and will not be used
-  for commercial purposes.** Listing content remains the posters' /
-  Craigslist's; this repo shares a small derived snapshot for
-  reproducibility of the analysis.
+- **Use and licensing:** this snapshot was collected for academic/portfolio
+  analysis, not commercial use. That intention does not grant rights in
+  listing content, which remains the posters' / Craigslist's. The MIT
+  license covers this repository's code and documentation, not the listing
+  titles, URLs, or other third-party content in the CSVs.
 
 ## Cleaning decisions (audit trail from `src/clean.py`)
 
 | Step | n |
 |---|---:|
 | Raw listings scraped | 1,184 |
-| After de-duplication by listing ID | 1,184 |
+| After de-duplication by listing URL segment | 1,184 |
 | After de-duplicating reposts (same title + price + location, new ID) | 1,112 |
 | After price filter $1,000–$15,000/month | 1,071 |
 | After dropping non-residential / room-share titles | 1,037 |
@@ -96,7 +108,9 @@ honest limitations.
 - **Price parsing:** strip `$`/commas. Below $1,000 the listings are
   $0/$1/$2 bait prices (real rent hidden in the title, sometimes written
   with the letter "o" for zero), rooms, or weekly rates; above $15,000 was
-  a thin ultra-luxury tail (three reposts of one $22,000 SoHo condo).
+  a thin high-price tail (three reposts of one $22,000 SoHo condo in this
+  snapshot). Excluding it means results do not describe the ultra-luxury
+  segment.
 - **Non-residential / room-share titles:** narrow phrase filters ("office
   space", "store for rent", "furnished room", "rooms 4 rent", "cuarto
   para…", etc.). Deliberately narrow: "parking" or "storage" alone usually
@@ -116,27 +130,34 @@ honest limitations.
 
 ## Model
 
-OLS of log(rent) on bedrooms, bathrooms and place fixed effects; percentage
-effects are exp(β) − 1. Model A: borough effects (reference Queens),
-R² = 0.636. Model B: neighbourhood effects for neighbourhoods with n ≥ 8,
-smaller ones pooled as "Other neighborhoods" (the reference), R² = 0.685.
-A stricter n ≥ 12 cut-off pooled expensive small-n areas (West Village,
-Long Island City) into the reference group and fit worse (R² = 0.50) — the
-cut-off choice is documented in `src/analysis.py`. Full coefficient tables
-are printed by `src/analysis.py` and shown in the notebook.
+OLS of log(asking rent) on bedrooms, bathrooms and place fixed effects;
+percentage effects are exp(β) − 1 and standard errors are HC1 robust.
+Model A: borough effects (reference Queens), in-sample R² = 0.636.
+Model B: neighbourhood effects for neighbourhoods with n ≥ 8, smaller ones
+pooled as "Other neighborhoods" (the reference), in-sample R² = 0.685.
+R² is in-sample fit, not out-of-sample predictive accuracy. A stricter
+n ≥ 12 cut-off pooled some expensive small-n areas (West Village, Long
+Island City) into the reference group and fit worse in-sample
+(R² = 0.532), so the n ≥ 8 choice is retained and documented in
+`src/analysis.py`. Full coefficient tables are printed by
+`src/analysis.py` and shown in the notebook.
 
 ## Limitations
 
-- Asking rents from a single December snapshot, not signed leases; December
-  is a seasonally soft NYC rental month.
-- Craigslist selection: over-represents broker/no-fee and outer-borough
-  stock, under-represents large managed buildings that list elsewhere.
-  Borough counts reflect search-page supply, not the housing stock.
+- Asking rents from a single December snapshot, not signed leases; they may
+  not represent other months or the full rental market.
+- Craigslist selection: listings are self-selected and may over- or
+  under-represent particular brokers, building types, and neighbourhoods.
+  Borough counts reflect one search page per borough, not the housing stock
+  or all Craigslist supply.
 - No sqft, condition, floor, amenities or rent-stabilisation status;
   bedrooms proxy for size and the rest loads into residuals and partly into
   neighbourhood effects.
 - Neighbourhood labels are poster-supplied and sometimes aspirational.
 - Coefficients are descriptive hedonic associations, not causal effects.
+- Search-page ordering/caps and the assumed alignment between HTML cards
+  and JSON-LD entries can introduce coverage or measurement error; the
+  scraper now refuses to merge structured fields if their counts differ.
 
 ## Reproduce
 
@@ -145,6 +166,7 @@ pip install -r requirements.txt
 python src/scrape_craigslist.py   # polite re-scrape -> data/raw/ (gitignored)
 python src/clean.py               # -> data/clean/nyc_rentals_clean.csv
 python src/analysis.py            # tables, figures/, underpriced list
+python -m unittest discover tests
 ```
 
 Or open `notebooks/01_nyc_rental_analysis.ipynb` — it loads the committed
@@ -162,4 +184,19 @@ data/clean/                # cleaned dataset + underpriced listings (CSV)
 data/raw/                  # raw scrapes (gitignored, regenerated)
 figures/                   # SVG figures
 docs/data_dictionary.md
+tests/test_clean.py        # parsing tests for src/clean.py
 ```
+
+## Tests
+
+```bash
+python -m unittest discover tests
+```
+
+Tests for the bedroom and square-footage title parsing and the
+neighbourhood normalisation in `src/clean.py`.
+
+## Acknowledgment
+
+This project was built with guidance from my two mentors; I am grateful for
+their feedback on research design.

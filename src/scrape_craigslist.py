@@ -1,6 +1,6 @@
 """Politely scrape public NYC Craigslist apartment search pages.
 
-Ethics / compliance (see README for the full statement):
+Ethics / robots.txt (see README for the full statement):
 - Checks https://newyork.craigslist.org/robots.txt first and only requests
   public search pages, which are not disallowed. Never requests /reply,
   /fb/, /suggest, /flag, /mf, /mailflag, /eaf or /sitemap/ (all disallowed),
@@ -9,15 +9,15 @@ Ethics / compliance (see README for the full statement):
   identifiable User-Agent, and a random 3-6 second pause between requests.
 - Stops immediately on HTTP 403/429 or any block. No proxies, no CAPTCHA
   solving, no circumvention of any kind.
-- Academic / portfolio use only; not for commercial use.
+- Collected for academic / portfolio analysis; a robots.txt check is not
+  legal permission, so check Craigslist's current terms before reuse.
 
 What a search page contains (verified 2026-12-22): an embedded JSON-LD block
 <script id="ld_searchpage_results"> with bedrooms, bathrooms, locality and
 approximate coordinates, plus static HTML cards (li.cl-static-search-result)
 with title, price, neighbourhood label and listing URL, in the same order.
 Neither source carries sqft or posting date, so sqft is extracted from the
-title when a poster includes it and posting_date is recorded as the scrape
-date of the snapshot. Detail pages are deliberately not visited: fetching
+title when a poster includes it and scrape_date records the snapshot date. Detail pages are deliberately not visited: fetching
 ~1,000 of them would be a much heavier load for a marginal gain.
 """
 from __future__ import annotations
@@ -68,7 +68,7 @@ def check_robots(session: requests.Session) -> str:
     parser.parse(text.splitlines())
     for code in BOROUGHS:
         path = f"/search/{code}/apa"
-        if not parser.can_fetch(USER_AGENT, BASE + path):
+        if not parser.can_fetch("AcademicRentalResearch", BASE + path):
             raise SystemExit(f"robots.txt disallows {path}; not scraping.")
     return text
 
@@ -156,7 +156,13 @@ def scrape() -> list[dict]:
         cards = parse_cards(resp.text)
         print(f"{borough:14s} {url} -> {len(cards)} cards, "
               f"{len(structured)} JSON-LD items")
-        # Cards and JSON-LD entries are in the same order on the page.
+        # Cards and JSON-LD entries were in the same order on the verified
+        # page. If counts differ, do not risk misaligning structured fields.
+        if structured and len(structured) != len(cards):
+            raise SystemExit(
+                f"{borough}: {len(cards)} cards but {len(structured)} JSON-LD "
+                "items; refusing to merge possibly misaligned records."
+            )
         for pos, card in enumerate(cards):
             item = structured[pos] if pos < len(structured) else {}
             address = item.get("address", {}) or {}

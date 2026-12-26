@@ -7,7 +7,7 @@ underpriced relative to the model?
 Method: OLS on log(rent) implemented with numpy (no statsmodels/sklearn
 needed), so coefficients read as approximate percentage differences:
 % effect = exp(beta) - 1. Square footage is not in Craigslist search-page
-data (only 6 of 1,020 titles mention it), so the size controls are bedrooms
+data (only 6 of 1,002 cleaned listings state it in the title), so the size controls are bedrooms
 and bathrooms; that limitation is discussed in the README rather than
 papered over by visiting ~1,000 detail pages.
 """
@@ -33,12 +33,14 @@ def load() -> pd.DataFrame:
 
 
 def ols(X: np.ndarray, y: np.ndarray, names: list[str]) -> pd.DataFrame:
-    """OLS with classical standard errors, via numpy least squares."""
+    """OLS with HC1 heteroskedasticity-robust standard errors."""
     beta, *_ = np.linalg.lstsq(X, y, rcond=None)
     resid = y - X @ beta
     n, k = X.shape
-    sigma2 = resid @ resid / (n - k)
-    cov = sigma2 * np.linalg.inv(X.T @ X)
+    if np.linalg.matrix_rank(X) < X.shape[1]:
+        raise ValueError("design matrix is rank deficient")
+    xtx_inv = np.linalg.inv(X.T @ X)
+    cov = (n / (n - X.shape[1])) * xtx_inv @ (X.T @ ((resid ** 2)[:, None] * X)) @ xtx_inv
     se = np.sqrt(np.diag(cov))
     ss_tot = ((y - y.mean()) ** 2).sum()
     r2 = 1 - (resid @ resid) / ss_tot
@@ -142,7 +144,8 @@ def make_figures(df, d_b, model_b) -> list[Path]:
     fig, ax = plt.subplots(figsize=(5.2, 4.6))
     ax.scatter(model_b.attrs["fitted"], d_b["log_price"], s=10, alpha=0.45,
                color="#4C72B0")
-    lo, hi = 7.0, 9.6
+    lo = min(model_b.attrs["fitted"].min(), d_b["log_price"].min()) - 0.1
+    hi = max(model_b.attrs["fitted"].max(), d_b["log_price"].max()) + 0.1
     ax.plot([lo, hi], [lo, hi], color="#C44E52", ls="--", label="actual = predicted")
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_xlabel("Predicted log rent (bedrooms, bathrooms, neighbourhood)")

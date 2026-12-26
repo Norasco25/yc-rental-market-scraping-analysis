@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-# Most recent raw scrape (the committed snapshot is 2026-12-22).
+# Most recent local raw scrape; raw files are git-ignored and regenerated.
 _raw_files = sorted((ROOT / "data" / "raw").glob("nyc_rentals_raw_*.csv"))
 RAW = _raw_files[-1] if _raw_files else ROOT / "data" / "raw" / "nyc_rentals_raw_2026-12-22.csv"
 CLEAN = ROOT / "data" / "clean" / "nyc_rentals_clean.csv"
@@ -46,14 +46,16 @@ NON_RESIDENTIAL = re.compile(
 
 def bedrooms_from_title(title: str):
     t = title.lower()
+    m = re.search(r"(\d+)\s*(?:br|bd|bed(?:room)?s?)\b", t)
+    if m:
+        return float(m.group(1))
     if re.search(r"\bstudio\b", t):
         return 0.0
-    m = re.search(r"(\d)\s*(?:br|bd|bed(?:room)?s?)\b", t)
-    return float(m.group(1)) if m else np.nan
+    return np.nan
 
 
 def sqft_from_title(title: str):
-    m = re.search(r"([\d,]{3,6})\s*(?:sq\.?\s*ft|ft²|square feet)", title, re.I)
+    m = re.search(r"([\d,]{3,6})\s*(?:sq\.?\s*ft|sqft|ft²|square feet)", title, re.I)
     if not m:
         return np.nan
     val = float(m.group(1).replace(",", ""))
@@ -115,7 +117,7 @@ def clean(raw_path: Path = RAW) -> pd.DataFrame:
     missing = df["bedrooms"].isna()
     df.loc[missing, "bedrooms"] = df.loc[missing, "title"].map(bedrooms_from_title)
     df.loc[df["bedrooms"].isna(), "bedrooms_source"] = "missing"
-    df = df[df["bedrooms"].between(0, 6)]  # >6BR in this category = house-share bait
+    df = df[df["bedrooms"].between(0, 6)]  # scope: whole homes up to 6BR
     audit.append(("after requiring bedrooms 0-6 (title fallback applied)", len(df)))
 
     # 5) Bathrooms: keep missing as missing (dropped only inside the model);
