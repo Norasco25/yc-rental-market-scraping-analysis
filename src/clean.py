@@ -20,6 +20,9 @@ CLEAN = ROOT / "data" / "clean" / "nyc_rentals_clean.csv"
 
 ALIASES = {
     "Bed-Stuy": "Bedford-Stuyvesant",
+    "Bedford Stuyvesant": "Bedford-Stuyvesant",
+    "Elmhurt": "Elmhurst",
+    "Brookl;Yn": "Brooklyn",
     "Bed Stuy": "Bedford-Stuyvesant",
     "Bedstuy": "Bedford-Stuyvesant",
     "Fidi": "Financial District",
@@ -94,10 +97,11 @@ def clean(raw_path: Path = RAW) -> pd.DataFrame:
     )
     df["_key"] = (
         df["title"].str.lower().str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip()
-        + "|" + df["price"].astype(str) + "|" + df["location"].astype(str).str.lower()
+        + "|" + df["price"].astype(str)
+        + "|" + df["latitude"].astype(str) + "|" + df["longitude"].astype(str)
     )
     df = df.drop_duplicates("_key").drop(columns="_key")
-    audit.append(("after dedup of reposts (title+price+location)", len(df)))
+    audit.append(("after dedup of reposts (title+price+coordinates)", len(df)))
 
     # 2) Price plausibility for a whole NYC home per month. Below $1,000 the
     #    listings are $0/$1/$2 bait prices (real rent hidden in the title,

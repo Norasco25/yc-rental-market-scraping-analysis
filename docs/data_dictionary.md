@@ -20,7 +20,7 @@ One row per cleaned Craigslist apartment listing, scraped 2026-12-22.
 | `scrape_date` | date | Date of the scrape snapshot |
 
 `data/clean/underpriced_listings.csv` holds the 15 listings with the largest
-negative residuals from the neighbourhood model, with `residual_log`,
-`predicted_price` (exp of fitted log rent, not a valuation), and
+negative residuals from the neighbourhood model, with
+`predicted_price` (exp of fitted log rent, not a valuation) and
 `pct_below_predicted` added. See the README for why these need manual
 verification before being treated as bargains.

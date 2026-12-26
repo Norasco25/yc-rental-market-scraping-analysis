@@ -1,16 +1,16 @@
 title,neighborhood,borough,bedrooms,bathrooms,price,predicted_price,pct_below_predicted,url
-"Студенческие апартаменты: без комиссии, без",Upper West Side,Manhattan,1.0,1.0,1700.0,4010.0,0.5760625627141354,https://www.craigslist.org/view/d/new-york/8uWmiLsz76VNeMKNjEZ9Qf
-"NO FEE Rare 4BR / 4 Full Bath Crown Heights — W/D, Dishwasher, A/C!",Crown Heights,Brooklyn,4.0,4.0,3999.0,8331.0,0.5199627774081864,https://www.craigslist.org/view/d/brooklyn-no-fee-rare-4br-full-bath/3mGEmQtHmbYssGyCf3XLUJ
-MARINERS HARBOR,Staten Island (unspecified),Staten Island,2.0,1.0,1150.0,2279.0,0.4954800337297467,https://www.craigslist.org/view/d/staten-island-mariners-harbor/2y5pqcxjue2Qkigg57gnZa
-1 BEDROOM APARTMENT - $1200,Other neighborhoods,Queens,1.0,1.0,1200.0,2354.0,0.49019844765725196,https://www.craigslist.org/view/d/queens-village-bedroom-apartment/xuosMWprUB22dqffQBUZ1V
-"$3,700 VERY spacious  4 bedroom, 3+ bathrooms, yard, garage and much m",Other neighborhoods,Staten Island,4.0,4.0,3700.0,7047.0,0.4749206916448915,https://www.craigslist.org/view/d/staten-island-3700-very-spacious/bo5F4hiWyiYwZQJzdvvXdR
-Apartment  for rent,Other neighborhoods,Queens,1.0,1.0,1250.0,2354.0,0.4689567163096374,https://www.craigslist.org/view/d/jamaica-apartment-for-rent/uhTbLvyejhmhYr6PiLFGLS
-Available immediately Including All Utilities,Other neighborhoods,Queens,1.0,1.0,1250.0,2354.0,0.4689567163096374,https://www.craigslist.org/view/d/queens-village-available-immediately/tge3aShgdo1MifArUv5xPf
-One Bedroom Apt - No Broker Fee,Other neighborhoods,Queens,1.0,1.0,1300.0,2354.0,0.4477149849620229,https://www.craigslist.org/view/d/new-hyde-park-one-bedroom-apt-no-broker/2J7ejZQjxTQpDn6undacr7
-Bright & Beautiful 3BR | Hardwood Floors | No Fee |Heat/Water Included,Upper East Side,Manhattan,3.0,1.0,3199.0,5666.0,0.43537307258503277,https://www.craigslist.org/view/d/new-york-bright-beautiful-3br-hardwood/k6mWKBS7ezC9jN5betPN5X
-"$1,300 studio Brooklyn Avenue Y",Brooklyn (unspecified),Brooklyn,0.0,1.0,1300.0,2297.0,0.43412991819711244,https://www.craigslist.org/view/d/brooklyn-1300-studio-brooklyn-avenue/4vrz7u9zwKzD2wGFhaKmqY
-Nice 1 Bed apartment in Prime Location,Crown Heights,Brooklyn,1.0,1.0,1600.0,2783.0,0.42503657365177616,https://www.craigslist.org/view/d/brooklyn-nice-bed-apartment-in-prime/r8SmKqfF2GnhrFwVTDezPG
-"BEAUTIFUL 6-BEDROOM PRIVATE HOUSE – NEAR ST. JOHN’S UNIVERSITY, QUEENS",Other neighborhoods,Queens,6.0,4.0,6000.0,10187.0,0.41100542613513724,https://www.craigslist.org/view/d/flushing-beautiful-bedroom-private/rwBBdNXTzz4NGiDCsMmBMV
-Rent-Stabilized 3 BR in Crown Heights — washer/dryer in unit!!,Brooklyn (unspecified),Brooklyn,3.0,1.0,2400.0,3993.0,0.3989786262279915,https://www.craigslist.org/view/d/brooklyn-rent-stabilized-br-in-crown/9Va6eB1Qd2pgfUkjn5dLSP
-"2 Bedroom, 1 Bath in Brooklyn",Brooklyn (unspecified),Brooklyn,2.0,1.0,2000.0,3321.0,0.3978007098060746,https://www.craigslist.org/view/d/brooklyn-bedroom-bath-in-brooklyn/eBr1KDSZ5Ld9rECgEk76ED
-Studio for rent,Other neighborhoods,Staten Island,0.0,1.0,1200.0,1958.0,0.3870391709356644,https://www.craigslist.org/view/d/staten-island-studio-for-rent/1j8MCnzVHTaTZ8vmVZR8a3
+"Студенческие апартаменты: без комиссии, без",Upper West Side,Manhattan,1.0,1.0,1700.0,4014.0,0.5765011213038747,https://www.craigslist.org/view/d/new-york/8uWmiLsz76VNeMKNjEZ9Qf
+"NO FEE Rare 4BR / 4 Full Bath Crown Heights — W/D, Dishwasher, A/C!",Crown Heights,Brooklyn,4.0,4.0,3999.0,8136.0,0.5084681735540502,https://www.craigslist.org/view/d/brooklyn-no-fee-rare-4br-full-bath/3mGEmQtHmbYssGyCf3XLUJ
+MARINERS HARBOR,Staten Island (unspecified),Staten Island,2.0,1.0,1150.0,2286.0,0.49698519301646504,https://www.craigslist.org/view/d/staten-island-mariners-harbor/2y5pqcxjue2Qkigg57gnZa
+1 BEDROOM APARTMENT - $1200,Other neighborhoods,Queens,1.0,1.0,1200.0,2340.0,0.4871882582671144,https://www.craigslist.org/view/d/queens-village-bedroom-apartment/xuosMWprUB22dqffQBUZ1V
+Apartment  for rent,Other neighborhoods,Queens,1.0,1.0,1250.0,2340.0,0.4658211023615775,https://www.craigslist.org/view/d/jamaica-apartment-for-rent/uhTbLvyejhmhYr6PiLFGLS
+Available immediately Including All Utilities,Other neighborhoods,Queens,1.0,1.0,1250.0,2340.0,0.4658211023615775,https://www.craigslist.org/view/d/queens-village-available-immediately/tge3aShgdo1MifArUv5xPf
+"$3,700 VERY spacious  4 bedroom, 3+ bathrooms, yard, garage and much m",Other neighborhoods,Staten Island,4.0,4.0,3700.0,6818.0,0.45735188896764933,https://www.craigslist.org/view/d/staten-island-3700-very-spacious/bo5F4hiWyiYwZQJzdvvXdR
+One Bedroom Apt - No Broker Fee,Other neighborhoods,Queens,1.0,1.0,1300.0,2340.0,0.44445394645604064,https://www.craigslist.org/view/d/new-hyde-park-one-bedroom-apt-no-broker/2J7ejZQjxTQpDn6undacr7
+Bright & Beautiful 3BR | Hardwood Floors | No Fee |Heat/Water Included,Upper East Side,Manhattan,3.0,1.0,3199.0,5678.0,0.43657212533945977,https://www.craigslist.org/view/d/new-york-bright-beautiful-3br-hardwood/k6mWKBS7ezC9jN5betPN5X
+"$1,300 studio Brooklyn Avenue Y",Brooklyn (unspecified),Brooklyn,0.0,1.0,1300.0,2286.0,0.4313422040544669,https://www.craigslist.org/view/d/brooklyn-1300-studio-brooklyn-avenue/4vrz7u9zwKzD2wGFhaKmqY
+Nice 1 Bed apartment in Prime Location,Crown Heights,Brooklyn,1.0,1.0,1600.0,2792.0,0.4269660341449525,https://www.craigslist.org/view/d/brooklyn-nice-bed-apartment-in-prime/r8SmKqfF2GnhrFwVTDezPG
+Rent-Stabilized 3 BR in Crown Heights — washer/dryer in unit!!,Brooklyn (unspecified),Brooklyn,3.0,1.0,2400.0,3977.0,0.3965039027701541,https://www.craigslist.org/view/d/brooklyn-rent-stabilized-br-in-crown/9Va6eB1Qd2pgfUkjn5dLSP
+"2 Bedroom, 1 Bath in Brooklyn",Brooklyn (unspecified),Brooklyn,2.0,1.0,2000.0,3307.0,0.39515880864110964,https://www.craigslist.org/view/d/brooklyn-bedroom-bath-in-brooklyn/eBr1KDSZ5Ld9rECgEk76ED
+"BEAUTIFUL 6-BEDROOM PRIVATE HOUSE – NEAR ST. JOHN’S UNIVERSITY, QUEENS",Other neighborhoods,Queens,6.0,4.0,6000.0,9862.0,0.3916247450543189,https://www.craigslist.org/view/d/flushing-beautiful-bedroom-private/rwBBdNXTzz4NGiDCsMmBMV
+Studio for rent,Other neighborhoods,Staten Island,0.0,1.0,1200.0,1946.0,0.3832543416874853,https://www.craigslist.org/view/d/staten-island-studio-for-rent/1j8MCnzVHTaTZ8vmVZR8a3

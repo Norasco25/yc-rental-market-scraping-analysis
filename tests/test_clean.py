@@ -64,6 +64,15 @@ class TestNormaliseNeighbourhood(unittest.TestCase):
             normalise_neighbourhood("near J train", "Queens"), "Queens (unspecified)"
         )
 
+    def test_unhyphenated_bedford_stuyvesant_merged(self):
+        self.assertEqual(
+            normalise_neighbourhood("Bedford Stuyvesant", "Brooklyn"),
+            "Bedford-Stuyvesant",
+        )
+
+    def test_misspelt_elmhurst_merged(self):
+        self.assertEqual(normalise_neighbourhood("Elmhurt", "Queens"), "Elmhurst")
+
     def test_borough_label_becomes_unspecified(self):
         self.assertEqual(
             normalise_neighbourhood("Brooklyn", "Brooklyn"), "Brooklyn (unspecified)"

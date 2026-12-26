@@ -7,7 +7,7 @@ underpriced relative to the model?
 Method: OLS on log(rent) implemented with numpy (no statsmodels/sklearn
 needed), so coefficients read as approximate percentage differences:
 % effect = exp(beta) - 1. Square footage is not in Craigslist search-page
-data (only 6 of 1,002 cleaned listings state it in the title), so the size controls are bedrooms
+data (only 6 of 1,001 cleaned listings state it in the title), so the size controls are bedrooms
 and bathrooms; that limitation is discussed in the README rather than
 papered over by visiting ~1,000 detail pages.
 """
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CLEAN = ROOT / "data" / "clean" / "nyc_rentals_clean.csv"
 FIGURES = ROOT / "figures"
 UNDERPRICED = ROOT / "data" / "clean" / "underpriced_listings.csv"
-MIN_NEIGHBORHOOD_N = 8  # smaller cut-offs pool pricey small-n areas into 'Other'
+MIN_NEIGHBORHOOD_N = 8  # larger cut-offs pool pricey small-n areas into 'Other'
 
 
 def load() -> pd.DataFrame:
@@ -150,7 +150,7 @@ def make_figures(df, d_b, model_b) -> list[Path]:
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_xlabel("Predicted log rent (bedrooms, bathrooms, neighbourhood)")
     ax.set_ylabel("Actual log rent")
-    ax.set_title(f"Model fit (R² = {model_b.attrs['r2']:.2f}, "
+    ax.set_title(f"Model fit (in-sample R² = {model_b.attrs['r2']:.2f}, "
                  f"n = {model_b.attrs['n']})")
     ax.legend(frameon=False)
     fig.tight_layout()

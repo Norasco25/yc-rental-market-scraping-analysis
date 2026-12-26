@@ -11,33 +11,33 @@ acquisition, cleaning decisions, modelling, and honest limitations. One
 search page per borough is a snapshot of visible listings, not a census of
 NYC rentals.
 
-## Headline findings (clean n = 1,002; median asking rent $3,298/month)
+## Headline findings (clean n = 1,001; median asking rent $3,295/month)
 
 - **Place differences are larger than the bedroom coefficient.** Each extra
   bedroom is associated with ≈ **+20%** asking rent and each extra bathroom
-  with ≈ **+16–20%**, holding the other observed variables fixed. By
+  with ≈ **+16–19%**, holding the other observed variables fixed. By
   comparison, the model-implied asking rent for the same observed size is
-  **+82% in Manhattan** and **+40% in Brooklyn** relative to Queens
-  (borough model, in-sample R² = 0.636); Staten Island is −9% and the Bronx
+  **+81% in Manhattan** and **+40% in Brooklyn** relative to Queens
+  (borough model, in-sample R² = 0.634); Staten Island is −9% and the Bronx
   +4% (HC1 robust t ≈ 2.2 for the Bronx). These are descriptive
   associations in this snapshot, not causal effects of location.
 - **Neighbourhood coefficients span roughly 3×.** In the neighbourhood
-  model (in-sample R² = 0.685), West Village (+142%, n = 10), SoHo (+103%,
-  n = 8) and Chelsea (+93%, n = 15) sit at the top versus pooled smaller
-  neighbourhoods, while Flushing (−19%), Sunnyside (−19%) and Elmhurst
+  model (in-sample R² = 0.692), West Village (+144%, n = 10), SoHo (+104%,
+  n = 8) and Chelsea (+94%, n = 15) sit at the top versus pooled smaller
+  neighbourhoods, while Flushing (−19%), Sunnyside (−18%) and Elmhurst
   (−18%) sit at the bottom. Holding bedrooms and bathrooms fixed, the
   model-implied West Village asking rent is about **three times** the
-  Flushing value (exp(0.882 − (−0.215)) ≈ 3.0); unobserved size, condition,
+  Flushing value (exp(0.890 − (−0.207)) ≈ 3.0); unobserved size, condition,
   and amenities could account for part of that gap.
 - **Raw asking-rent medians in the cleaned snapshot:** Manhattan $4,600
-  (n = 272), Brooklyn $3,500 (n = 289),
+  (n = 271), Brooklyn $3,500 (n = 289),
   Bronx $2,974 (n = 164), Queens $2,550 (n = 217), Staten Island $2,500
   (n = 60). By size: studio $2,349,
   1BR $2,785, 2BR $3,275, 3BR $3,600, 4BR $4,395.
-- **"Underpriced" listings need suspicion, not excitement.** 143 listings
-  (14%) price >20% below model prediction and 39 price >30% below. The
+- **"Underpriced" listings need suspicion, not excitement.** 139 listings
+  (14%) price >20% below model prediction and 36 price >30% below. The
   extremes (e.g. a $1,700 1BR on the Upper West Side with a model-implied
-  value of $4,010, or a $3,999 4BR/4BA in Crown Heights at $8,331) could
+  value of $4,014, or a $3,999 4BR/4BA in Crown Heights at $8,136) could
   reflect unobserved condition, rent-stabilised/income-restricted units,
   room-shares that slipped the title filters, data errors, or bait/scam
   posts. The model does not identify which.
@@ -63,7 +63,7 @@ NYC rentals.
   (`li.cl-static-search-result`) carry title, price, neighbourhood label and
   listing URL in the same order. The scraper merges the two instead of
   parsing detail pages. Square footage and posting date are **not** in
-  search-page data — sqft appears in only 6 of 1,002 cleaned titles
+  search-page data — sqft appears in only 6 of 1,001 cleaned titles
   (median $4.20/sqft among those) — so bedrooms/bathrooms proxy for size.
   Visiting ~1,000 detail pages for sqft would be a far heavier load on the
   site for a marginal gain, so I deliberately did not.
@@ -100,10 +100,10 @@ NYC rentals.
 |---|---:|
 | Raw listings scraped | 1,184 |
 | After de-duplication by listing URL segment | 1,184 |
-| After de-duplicating reposts (same title + price + location, new ID) | 1,112 |
-| After price filter $1,000–$15,000/month | 1,071 |
-| After dropping non-residential / room-share titles | 1,037 |
-| After requiring bedrooms 0–6 (title fallback applied) | **1,002** |
+| After de-duplicating reposts (same title + price + coordinates, new ID) | 1,111 |
+| After price filter $1,000–$15,000/month | 1,070 |
+| After dropping non-residential / room-share titles | 1,036 |
+| After requiring bedrooms 0–6 (title fallback applied) | **1,001** |
 
 - **Price parsing:** strip `$`/commas. Below $1,000 the listings are
   $0/$1/$2 bait prices (real rent hidden in the title, sometimes written
@@ -117,10 +117,10 @@ NYC rentals.
   advertise an amenity. Inspecting the most "underpriced" residuals caught
   several room listings the first filter missed — a good reminder that
   residual diagnostics are also a data-quality tool.
-- **Bedrooms:** structured JSON-LD first (901 listings); title extraction
+- **Bedrooms:** structured JSON-LD first (900 listings); title extraction
   fallback ("2BR", "1 bed", "studio" → 0) for 101 listings, recorded in
   `bedrooms_source`. Bathrooms missing for 6 listings (dropped only inside
-  the regression, n = 996).
+  the regression, n = 995).
 - **Neighbourhood normalisation:** title-casing, alias mapping
   (Bed-Stuy/Bedstuy → Bedford-Stuyvesant, FiDi → Financial District, …),
   first segment of "A / B / C" labels, and borough-only or directions-only
@@ -132,13 +132,13 @@ NYC rentals.
 
 OLS of log(asking rent) on bedrooms, bathrooms and place fixed effects;
 percentage effects are exp(β) − 1 and standard errors are HC1 robust.
-Model A: borough effects (reference Queens), in-sample R² = 0.636.
+Model A: borough effects (reference Queens), in-sample R² = 0.634.
 Model B: neighbourhood effects for neighbourhoods with n ≥ 8, smaller ones
-pooled as "Other neighborhoods" (the reference), in-sample R² = 0.685.
+pooled as "Other neighborhoods" (the reference), in-sample R² = 0.692.
 R² is in-sample fit, not out-of-sample predictive accuracy. A stricter
 n ≥ 12 cut-off pooled some expensive small-n areas (West Village, Long
 Island City) into the reference group and fit worse in-sample
-(R² = 0.532), so the n ≥ 8 choice is retained and documented in
+(R² = 0.535), so the n ≥ 8 choice is retained and documented in
 `src/analysis.py`. Full coefficient tables are printed by
 `src/analysis.py` and shown in the notebook.
 
